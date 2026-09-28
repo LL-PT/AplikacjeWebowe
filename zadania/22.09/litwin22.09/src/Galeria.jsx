@@ -40,12 +40,23 @@ function Galeria() {
         </header>
 
     {/* main */}
+    <main class="container">
+    {/*Kategorie*/}
+    <div id="kategorie" class="d-flex flex-wrap gap-2 mb-4">
+      <button type="button" class="btn btn-outline-primary active" aria-pressed="true">Wszystkie</button>
+      <button type="button" class="btn btn-outline-primary">Góry</button>
+      <button type="button" class="btn btn-outline-primary">Morze</button>
+      <button type="button" class="btn btn-outline-primary">Miasto</button>
+    </div>
+
+    {/* Galeria*/}
       <div id="galeria" className="row g-4">
         {zdjecia.map((zdjecie) => (
           <Zdj key={zdjecie.id} zdjecie={zdjecie}/>
         ))}
       </div>
 
+    </main>
     {/* Stopka*/}
         <footer id="stopka" class="border-top mt-5 py-4">
             <div class="container text-center text-body-secondary">
