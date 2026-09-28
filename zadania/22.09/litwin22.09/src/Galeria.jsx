@@ -11,15 +11,15 @@ function Galeria() {
     <>
     {/* Navbar */}
         <nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom">
-            <div class="container"> <a class="navbar-brand fw-bold" href="">Galeria Podróży</a>
+            <div class="container"> <a class="navbar-brand fw-bold" href="#">Galeria Podróży</a>
 
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse"><span class="navbar-toggler-icon"></span></button>
 
-            <div class="collapse navbar-collapse" id="">
+            <div class="collapse navbar-collapse" id="#menuGlowne">
                 <ul class="navbar-nav ms-auto">
-                <li class="nav-item"><a class="nav-link active"href="">Galeria</a></li>
-                <li class="nav-item"><a class="nav-link" href="">Kategorie</a></li>
-                <li class="nav-item"><a class="nav-link" href="">Kontakt</a></li>
+                <li class="nav-item"><a class="nav-link active" href="#galeria">Galeria</a></li>
+                <li class="nav-item"><a class="nav-link" href="#kategorie">Kategorie</a></li>
+                <li class="nav-item"><a class="nav-link" href="#kontakt">Kontakt</a></li>
                 </ul>
             </div>
             </div>
