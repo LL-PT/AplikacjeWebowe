@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import 'bootstrap/dist/css/bootstrap.css'
-import './components/zdj.jsx'
+import Zdj from'./components/zdj.jsx'
+import zdjecia from './assets/zdjecia.json'
 
 function Galeria() {
   const [count, setCount] = useState(0)
@@ -39,10 +40,11 @@ function Galeria() {
         </header>
 
     {/* main */}
-    <div id="galeria" class="row g-4">
-
-
-    </div>
+      <div id="galeria" className="row g-4">
+        {zdjecia.map((zdjecie) => (
+          <Zdj key={zdjecie.id} zdjecie={zdjecie}/>
+        ))}
+      </div>
 
     {/* Stopka*/}
         <footer id="stopka" class="border-top mt-5 py-4">
