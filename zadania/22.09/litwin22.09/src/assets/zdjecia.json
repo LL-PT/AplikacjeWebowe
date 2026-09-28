@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "tytul": "Morskie Oko o świcie",
+    "kategoria": "Góry",
+    "opis": "Tafla jeziora w Tatrach tuż przed wschodem słońca.",
+    "zdjecie": "https://picsum.photos/seed/morskie-oko/600/400",
+    "alt": "Tafla jeziora w Tatrach tuż przed wschodem słońca.",
+    "modal": "zdjecie1"
+  },
+  {
+    "id": 2,
+    "tytul": "Grań nad doliną",
+    "kategoria": "Góry",
+    "opis": "Szlak granią w porannej mgle, widok na dolinę.",
+    "zdjecie": "https://picsum.photos/seed/gran-tatry/600/400",
+    "alt": "Szlak granią w porannej mgle, widok na dolinę.",
+    "modal": "zdjecie2"
+  },
+  {
+    "id": 3,
+    "tytul": "Schronisko pod szczytem",
+    "kategoria": "Góry",
+    "opis": "Drewniane schronisko na przełęczy, koniec dnia marszu.",
+    "zdjecie": "https://picsum.photos/seed/schronisko/600/400",
+    "alt": "Drewniane schronisko na przełęczy, koniec dnia marszu.",
+    "modal": "zdjecie3"
+  },
+  {
+    "id": 4,
+    "tytul": "Latarnia morska",
+    "kategoria": "Morze",
+    "opis": "Biała latarnia na klifie, widziana od strony plaży.",
+    "zdjecie": "https://picsum.photos/seed/latarnia/600/400",
+    "alt": "Biała latarnia na klifie, widziana od strony plaży.",
+    "modal": "zdjecie4"
+  },
+  {
+    "id": 5,
+    "tytul": "Fale o poranku",
+    "kategoria": "Morze",
+    "opis": "Pusta plaża i długa fala tuż po wschodzie słońca.",
+    "zdjecie": "https://picsum.photos/seed/fale-poranek/600/400",
+    "alt": "Pusta plaża i długa fala tuż po wschodzie słońca.",
+    "modal": "zdjecie5"
+  },
+  {
+    "id": 6,
+    "tytul": "Port rybacki",
+    "kategoria": "Morze",
+    "opis": "Kutry przy nabrzeżu, sieci rozwieszone do suszenia.",
+    "zdjecie": "https://picsum.photos/seed/port-rybacki/600/400",
+    "alt": "Kutry przy nabrzeżu, sieci rozwieszone do suszenia.",
+    "modal": "zdjecie6"
+  },
+  {
+    "id": 7,
+    "tytul": "Starówka nocą",
+    "kategoria": "Miasto",
+    "opis": "Rynek w świetle latarni, długi czas naświetlania.",
+    "zdjecie": "https://picsum.photos/seed/starowka/600/400",
+    "alt": "Rynek w świetle latarni, długi czas naświetlania.",
+    "modal": "zdjecie7"
+  },
+  {
+    "id": 8,
+    "tytul": "Most nad rzeką",
+    "kategoria": "Miasto",
+    "opis": "Stalowa konstrukcja mostu i panorama miasta w tle.",
+    "zdjecie": "https://picsum.photos/seed/most-rzeka/600/400",
+    "alt": "Stalowa konstrukcja mostu i panorama miasta w tle.",
+    "modal": "zdjecie8"
+  }
+]
