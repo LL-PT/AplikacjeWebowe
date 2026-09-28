@@ -7,6 +7,7 @@ function Galeria() {
 
   return (
     <>
+    {/* Navbar */}
         <nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom">
             <div class="container"> <a class="navbar-brand fw-bold" href="">Galeria Podróży</a>
 
@@ -26,7 +27,7 @@ function Galeria() {
 
 
 
-    
+    {/* Stopka*/}
         <footer id="stopka" class="border-top mt-5 py-4">
             <div class="container text-center text-body-secondary">
             <p class="mb-1">Galeria Podróży - Laura Litwin 5P1T</p>
