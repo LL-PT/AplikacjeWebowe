@@ -15,7 +15,7 @@ function Zdj({zdjecie}) {
                 <p><span class="badge text-bg-success">{zdjecie.kategoria}</span></p>
                 <p class="card-text text-body-secondary">{zdjecie.opis}</p>
                 
-                <button type="button" class="btn btn-outline-primary mt-auto"data-bs-toggle="modal" data-bs-target="#zdjecie1">Powiększ</button>
+                <button type="button" class="btn btn-outline-primary mt-auto"data-bs-toggle="modal" data-bs-target={`#${zdjecie.modal}`}>Powiększ</button>
             </div>
         </div>
       </div>
