@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import 'bootstrap/dist/css/bootstrap.css'
+import './components/zdj.jsx'
 
 function Galeria() {
   const [count, setCount] = useState(0)
@@ -38,9 +39,10 @@ function Galeria() {
         </header>
 
     {/* main */}
+    <div id="galeria" class="row g-4">
 
 
-
+    </div>
 
     {/* Stopka*/}
         <footer id="stopka" class="border-top mt-5 py-4">
