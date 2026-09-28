@@ -22,7 +22,22 @@ function Galeria() {
             </div>
             </div>
         </nav>
+    {/* Naglowek */}
+        <header class="container py-4 py-lg-5">
+            <div class="row align-items-center g-3">
+            <div class="col-12 col-lg-8">
+                <h1 class="mb-2">Galeria zdjęć</h1>
+                <p class=" text-body-secondary mb-0"> Zdjęcia z wypraw w góry, nad morze i po mieście. Wybierz kategorię, żeby zawęzić widok — albo powiększ zdjęcie, które Ci się spodoba.</p>
+            </div>
+            <div class="col-12 col-lg-4">
+                <div class="d-flex flex-wrap gap-2 justify-content-lg-end">
+                    <button type="button" class="btn btn-outline-secondary"data-bs-toggle="offcanvas" data-bs-target="#panelFiltrow"aria-controls="panelFiltrow">Filtry</button>
+                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#dodajZdjecie">Dodaj zdjęcie</button>
+                </div>
+            </div></div>
+        </header>
 
+    {/* main */}
 
 
 
