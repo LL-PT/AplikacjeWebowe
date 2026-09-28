@@ -19,7 +19,7 @@ function Galeria() {
                 <ul class="navbar-nav ms-auto">
                 <li class="nav-item"><a class="nav-link active" href="#galeria">Galeria</a></li>
                 <li class="nav-item"><a class="nav-link" href="#kategorie">Kategorie</a></li>
-                <li class="nav-item"><a class="nav-link" href="#kontakt">Kontakt</a></li>
+                <li class="nav-item"><a class="nav-link" href="#stopka">Kontakt</a></li>
                 </ul>
             </div>
             </div>
