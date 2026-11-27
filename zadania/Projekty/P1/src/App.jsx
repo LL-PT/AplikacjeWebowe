@@ -15,9 +15,9 @@ function App() {
       <div className="container mt-4">
       <h1>Katalog biblioeki</h1>
       <div className="d-flex flex-wrap gap-2 mb-3">
-        <button type="button" className={`btn btn-outline-primary${aktywnyGatunek === 'wszystkie' ? ' active' : ''}`}>Wszystkie</button>
+        <button type="button" className={`btn btn-outline-primary${aktywnyGatunek === 'wszystkie' ? ' active' : ''}`} onClick={() => setAktywnyGatunek('wszystkie')}>Wszystkie</button>
         {gatunki.map(gatunek => (
-          <button key={gatunek} type="button" className={`btn btn-outline-primary${aktywnyGatunek === gatunek ? ' active' : ''}`}>{gatunek}</button>
+          <button key={gatunek} type="button" className={`btn btn-outline-primary${aktywnyGatunek === gatunek ? ' active' : ''}`} onClick={() => setAktywnyGatunek(gatunek)}>{gatunek}</button>
         ))}
       </div>
 
