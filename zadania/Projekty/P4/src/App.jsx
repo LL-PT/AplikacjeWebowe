@@ -29,6 +29,8 @@ function App() {
           </div>
         ))}
       </div>
+      
+      {widoczne.length === 0 && (<div className="alert alert-secondary">Brak wydarzeń dla wybranych miast</div>)}
 
     </div>
     </>
