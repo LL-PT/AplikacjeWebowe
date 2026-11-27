@@ -12,6 +12,13 @@ function App() {
     const widoczne = zdjecia.filter(z => aktywneKategorie.includes(z.category))
 
   function pobierz(id) {setZdjecia(zdjecia.map(z => (z.id === id ? { ...z, downloads: z.downloads + 1 } : z)))}
+  
+  function przelaczKategorie(kategoria) {
+    setAktywneKategorie(aktywne =>
+      aktywne.includes(kategoria)?
+      aktywne.filter(k => k !== kategoria):
+      [...aktywne, kategoria])
+  }
   return (
     <>
     <div className="container mt-4">
@@ -21,6 +28,7 @@ function App() {
           <div className="form-check form-switch" key={kategoria}>
             <input className="form-check-input" type="checkbox" role="switch" id={`kategoria-${kategoria}`}
               checked={aktywneKategorie.includes(kategoria)}
+              onchange={() => przelaczKategorie(kategoria)}
             />
             <label className="form-check-label" htmlFor={`kategoria-${kategoria}`}>{nazwy_kat[kategoria]}</label>
           </div>
