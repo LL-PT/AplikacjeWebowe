@@ -4,6 +4,7 @@ const KLUCZ_LOCALSTORAGE = "galeria-filtr";
 const paskKategorii = document.querySelector("#kategorie");
 const panelFiltrow = document.querySelector("#panelFiltrow");
 const sortujBtn = document.querySelector("#sortujBtn");
+const formularz = document.querySelector("#formDodajZdjecie");
 
 let sortRosnaco = true;
 
@@ -92,3 +93,25 @@ function ustawFiltr(nowyZbior) {
   zapiszFiltr(aktywneKategorie);
   odswiez();
 }
+const POLA_FORMULARZA = [
+  { id: "tytul", sprawdz: pole => pole.value.trim().length >= 3,},
+  { id: "kategoria", sprawdz: pole => pole.value !== "",},
+  { id: "zgoda", sprawdz: pole => pole.checked,},
+];
+
+formularz.addEventListener("submit", event => {
+  event.preventDefault();
+  const { wszystkoPoprawne, pierwszeBledne } = sprawdzWszystkie();
+  if (!wszystkoPoprawne) {
+    pierwszeBledne.focus();
+    return;
+  }
+  const dane = {
+    tytul: document.querySelector("#tytul").value.trim(),
+    kategoria: document.querySelector("#kategoria").value,
+    zgoda: document.querySelector("#zgoda").checked,
+  };
+  console.log("Dane z formularza:", dane);
+  document.querySelector("#dodajZdjecieSukces").hidden = false;
+  setTimeout(() => { const modal = bootstrap.Modal.getOrCreateInstance(document.querySelector("#dodajZdjecie")); modal.hide();}, 900);
+});
