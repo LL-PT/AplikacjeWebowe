@@ -2,10 +2,12 @@ import { useEffect, useState } from 'react'
 
 function App() {
   const [rowery, setRowery] = useState([])
-
-  
+  const [isLoading, setIsLoading] = useState(true)
+  const [error, setError] = useState(null)
+  const [szukaj, setSzukaj] = useState('')
   const widoczne = rowery.filter(rower => rower.model.toLowerCase().includes(szukaj.toLowerCase()))
 
+  function usun(id) {setRowery(rowery.filter(rower => rower.id !== id))}
 
   return (
     <>
