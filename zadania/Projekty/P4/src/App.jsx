@@ -29,11 +29,34 @@ function App() {
           </div>
         ))}
       </div>
-      
+
       {widoczne.length === 0 && (<div className="alert alert-secondary">Brak wydarzeń dla wybranych miast</div>)}
+
+      <div className="row g-3">
+        {widoczne.map(wydarzenie => (
+          <div key={wydarzenie.id} className="col-12 col-md-4">
+            <div className="card h-100">
+              <div className="card-body">
+                <h3 className="card-title h5">{wydarzenie.nazwa}</h3>
+                <p className="text-body-secondary mb-2"> {wydarzenie.miasto} — {wydarzenie.data} </p>
+                <Link to={`/wydarzenie/${wydarzenie.id}`} className="btn btn-outline-primary btn-sm"> Szczegóły </Link>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
 
     </div>
     </>
+  )
+}
+
+function NotFoundPage() {
+  return (
+    <div className="container mt-4">
+      <h1>Nie ma takiej strony</h1>
+      <Link to="/">Wróc do listy</Link>
+    </div>
   )
 }
 
