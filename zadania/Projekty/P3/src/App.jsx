@@ -9,6 +9,18 @@ function App() {
 
   function usun(id) {setRowery(rowery.filter(rower => rower.id !== id))}
 
+  useEffect(() => {
+    async function wczytaj() {
+      try {
+          const odpowiedz = await fetch('/rowery.json')
+          const dane = await odpowiedz.json()
+          setRowery(dane)
+      }
+      catch (e) {setError(e.message)}
+      finally {setIsLoading(false)}}
+      wczytaj()
+  }, [])
+
   if (isLoading) {
   return (
       <div className="container mt-4">
