@@ -19,7 +19,7 @@ function App() {
 
                 <div className="d-flex justify-content-between align-items-start">
                   <h3 className="card-title h5">{ksiazka.tytul}</h3>
-                  <button type="button" className="btn btn-link p-0 fs-4"onClick={}>{ksiazka.ulubiona ? '★' : '☆'}</button>
+                  <button type="button" className="btn btn-link p-0 fs-4" onClick={() => przelaczUlubiona(ksiazka.id)}>{ksiazka.ulubiona ? '★' : '☆'}</button>
                 </div>
 
                 <p className="text-body-secondary mb-1">{ksiazka.autor}</p>
