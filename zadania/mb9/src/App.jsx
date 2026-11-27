@@ -1,20 +1,20 @@
-import { useState} from 'react'
 import { Routes, Route } from 'react-router-dom'
+import Layout from './components/Layout.jsx'
 import GaleriaPage from './pages/GaleriaPage.jsx'
-import ONasPage from './pages/ONasPage.jsx'
 import ZdjeciePage from './pages/ZdjeciePage.jsx'
-
+import DodajPage from './pages/DodajPage.jsx'
+import NotFoundPage from './pages/NotFoundPage.jsx'
+import './App.css'
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
     <Routes>
+      <Route element={<Layout />}>
         <Route path="/" element={<GaleriaPage />} />
         <Route path="/zdjecie/:id" element={<ZdjeciePage />} />
+        <Route path="/dodaj" element={<DodajPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
     </Routes>
-    </>
   )
 }
-
 export default App
