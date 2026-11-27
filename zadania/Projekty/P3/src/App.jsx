@@ -9,13 +9,30 @@ function App() {
 
   function usun(id) {setRowery(rowery.filter(rower => rower.id !== id))}
 
+  if (isLoading) {
+  return (
+      <div className="container mt-4">
+        <div className="spinner-border" role="status" />
+        <span className="ms-2">Ładowanie</span>
+      </div>
+  )}
+  if (error) {
+    return (
+      <div className="container mt-4"><div className="alert alert-danger">{error}</div></div>
+  )}
+
+  if (rowery.length === 0) {
+    return (
+      <div className="container mt-4"><div className="alert alert-secondary">Brak rowerów</div></div>
+  )}
+
   return (
     <>
     <div className="container mt-4">
       <h1>Wypożyczalnia rowerów</h1>
       <input type="text" className="form-control mb-3" placeholder="Szukaj po modelu..."
-        value={}
-        onChange={}
+        value={szukaj}
+        onChange={event => setSzukaj(event.target.value)}
       />
 
       {widoczne.length === 0 && (<div className="alert alert-secondary">Brak wyników</div>)}
