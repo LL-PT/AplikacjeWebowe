@@ -115,3 +115,12 @@ formularz.addEventListener("submit", event => {
   document.querySelector("#dodajZdjecieSukces").hidden = false;
   setTimeout(() => { const modal = bootstrap.Modal.getOrCreateInstance(document.querySelector("#dodajZdjecie")); modal.hide();}, 900);
 });
+
+POLA_FORMULARZA.forEach(opis => {
+  const pole = document.querySelector(`#${opis.id}`);
+  const zdarzenie = pole.type === "checkbox" || pole.tagName === "SELECT" ? "change" : "input";
+
+  pole.addEventListener(zdarzenie, () => {
+    if (pole.classList.contains("is-invalid")) { pokazStanPola(pole, opis.sprawdz(pole));}
+  });
+});
