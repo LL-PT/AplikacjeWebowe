@@ -63,7 +63,7 @@ function Galeria() {
       </div>
 
     </main>
-    {/* Formularz dodawania zdjecia */}
+    {/* dodawania zdjecia */}
 
     <div class="modal fade" id="dodajZdjecie" tabindex="-1" aria-labelledby="dodajZdjecieLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
@@ -117,7 +117,7 @@ function Galeria() {
                 </div>
               </div>
               <div class="col-12">
-                <div id="dodajZdjecieSukces" class="alert alert-success mb-0" hidden>Zdjęcie zostało dodane</div>
+                <div id="dodajZdjecieSukces" class="alert alert-success mb-0" hidden>Zdjecie zostało dodane</div>
               </div>
             </div>
           </form>
@@ -138,6 +138,7 @@ function Galeria() {
             <p class="mb-0 small">Zdjęcia pobierane z serwisu picsum.photos</p>
             </div>
         </footer>
+        <script src="galeria.js"></script>
       </>
   )
 }
