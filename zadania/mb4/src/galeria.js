@@ -2,6 +2,9 @@ const WSZYSTKIE_KATEGORIE = ["Gory", "Morze", "Miasto"];
 
 const paskKategorii = document.querySelector("#kategorie");
 const panelFiltrow = document.querySelector("#panelFiltrow");
+const sortujBtn = document.querySelector("#sortujBtn");
+
+let sortRosnaco = true;
 
 function odswiez() {
   const karty = galeria.querySelectorAll(":scope > [data-kategoria]");
@@ -40,9 +43,9 @@ paskKategorii.addEventListener("click", event => {
 });
 
 panelFiltrow.addEventListener("change", event => {
-  if(!event.target.matches('input[type="checkbox"]')){ return;}
+  if(!event.target.matches('input[type="checkbox"]')){ return; }
   const kategoria = CHECKBOX_KATEGORIA[event.target.id];
-  
+
   if(!kategoria){ return;}
   const nowyZbior = new Set(aktywneKategorie);
 
@@ -50,4 +53,22 @@ panelFiltrow.addEventListener("change", event => {
   else {nowyZbior.delete(kategoria);}
 
   ustawFiltr(nowyZbior);
+});
+
+function sortujAlfabetycznie(rosnaco = true) {
+  const karty = Array.from(galeria.querySelectorAll(":scope > [data-kategoria]"));
+
+  karty.sort((a, b) => {
+    const tytulA = a.querySelector(".card-title").textContent.trim();
+    const tytulB = b.querySelector(".card-title").textContent.trim();
+    return rosnaco ? tytulA.localeCompare(tytulB, "pl") : tytulB.localeCompare(tytulA, "pl");
+  });
+
+  karty.forEach(karta => galeria.append(karta));
+}
+
+sortujBtn.addEventListener("click", () => {
+  sortujAlfabetycznie(sortRosnaco);
+  sortRosnaco = !sortRosnaco;
+  sortujBtn.textContent = sortRosnaco ? "Sortuj A→Z" : "Sortuj Z→A";
 });
