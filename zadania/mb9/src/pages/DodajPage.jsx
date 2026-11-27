@@ -10,9 +10,7 @@ function DodajPage() {
   const { isLoading, error } = useZdjecia()
   const [formularz, setFormularz] = useState(PUSTY_FORMULARZ)
 
-  function zmienPole(pole) {
-    return event => setFormularz({ ...formularz, [pole]: event.target.value })
-  }
+  function zmienPole(pole) {return event => setFormularz({ ...formularz, [pole]: event.target.value })}
 
   function obslugaSubmit(event) {
     event.preventDefault()
