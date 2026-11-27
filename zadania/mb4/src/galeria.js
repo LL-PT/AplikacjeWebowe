@@ -5,6 +5,16 @@ const paskKategorii = document.querySelector("#kategorie");
 const panelFiltrow = document.querySelector("#panelFiltrow");
 const sortujBtn = document.querySelector("#sortujBtn");
 const formularz = document.querySelector("#formDodajZdjecie");
+let aktywneKategorie = wczytajFiltr();
+
+const galeria = document.querySelector("#galeria");
+const brakWynikow = document.querySelector("#brakWynikow");
+
+const CHECKBOX_KATEGORIA = {
+  filtrGory: "Gory",
+  filtrMorze: "Morze",
+  filtrMiasto: "Miasto",
+};
 
 let sortRosnaco = true;
 
@@ -115,12 +125,40 @@ formularz.addEventListener("submit", event => {
   document.querySelector("#dodajZdjecieSukces").hidden = false;
   setTimeout(() => { const modal = bootstrap.Modal.getOrCreateInstance(document.querySelector("#dodajZdjecie")); modal.hide();}, 900);
 });
+document.querySelector("#dodajZdjecie").addEventListener("hidden.bs.modal", () => {
+  formularz.reset();
+  document.querySelector("#dodajZdjecieSukces").hidden = true;
+  POLA_FORMULARZA.forEach(opis => {document.querySelector(`#${opis.id}`).classList.remove("is-invalid");});
+});
 
 POLA_FORMULARZA.forEach(opis => {
   const pole = document.querySelector(`#${opis.id}`);
   const zdarzenie = pole.type === "checkbox" || pole.tagName === "SELECT" ? "change" : "input";
 
   pole.addEventListener(zdarzenie, () => {
-    if (pole.classList.contains("is-invalid")) { pokazStanPola(pole, opis.sprawdz(pole));}
+    if(pole.classList.contains("is-invalid")) { pokazStanPola(pole, opis.sprawdz(pole));}
   });
 });
+
+function pokazStanPola(pole, poprawne) {
+  pole.classList.toggle("is-invalid", !poprawne);
+}
+
+function sprawdzWszystkie() {
+  let wszystkoPoprawne = true;
+  let pierwszeBledne = null;
+
+  for (const opis of POLA_FORMULARZA) {
+    const pole = document.querySelector(`#${opis.id}`);
+    const poprawne = opis.sprawdz(pole);
+    pokazStanPola(pole, poprawne);
+
+    if (!poprawne) {
+      wszystkoPoprawne = false;
+      if (!pierwszeBledne) pierwszeBledne = pole;
+    }}
+
+  return { wszystkoPoprawne, pierwszeBledne };
+}
+
+odswiez();
