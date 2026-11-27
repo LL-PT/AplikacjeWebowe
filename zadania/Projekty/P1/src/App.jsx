@@ -7,10 +7,20 @@ function App() {
   const [ksiazki, setKsiazki] = useState(ksiazkiStartowe)
   const [aktywnyGatunek, setAktywnyGatunek] = useState('wszystkie')
 
-
   const widoczne = aktywnyGatunek === 'wszystkie' ? ksiazki : ksiazki.filter(k => k.gatunek === aktywnyGatunek)
+  function przelaczUlubiona(id) {setKsiazki(ksiazki.map(k => (k.id === id ? { ...k, ulubiona: !k.ulubiona } : k)))}
+  
   return (
     <>
+      <div className="container mt-4">
+      <h1>Katalog biblioeki</h1>
+      <div className="d-flex flex-wrap gap-2 mb-3">
+        <button type="button" className={`btn btn-outline-primary${aktywnyGatunek === 'wszystkie' ? ' active' : ''}`}>Wszystkie</button>
+        {gatunki.map(gatunek => (
+          <button key={gatunek} type="button" className={`btn btn-outline-primary${aktywnyGatunek === gatunek ? ' active' : ''}`}>{gatunek}</button>
+        ))}
+      </div>
+
       <div className="row g-3">
         {widoczne.map(ksiazka => (
           <div key={ksiazka.id} className="col-12 col-md-4">
@@ -29,6 +39,7 @@ function App() {
             </div>
           </div>
         ))}
+      </div>
       </div>
     </>
   )
