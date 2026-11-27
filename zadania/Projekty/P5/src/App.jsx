@@ -7,7 +7,10 @@ const Kategorie = [1, 2, 3]
 function App() {
     const [zdjecia, setZdjecia] = useState(zdjeciaStartowe)
     const [aktywneKategorie, setAktywneKategorie] = useState(Kategorie)
-
+    
+    const altRef = useRef(null)
+    const filenameRef = useRef(null)
+    const categoryRef = useRef(null)
 
     const widoczne = zdjecia.filter(z => aktywneKategorie.includes(z.category))
 
@@ -18,6 +21,19 @@ function App() {
       aktywne.includes(kategoria)?
       aktywne.filter(k => k !== kategoria):
       [...aktywne, kategoria])
+  }
+  function dodajZdjecie(e) {
+    e.preventDefault()
+    const noweId = Math.max(...zdjecia.map(z => z.id)) + 1
+    setZdjecia([...zdjecia,{
+        id: noweId,
+        alt: altRef.current.value,
+        filename: filenameRef.current.value,
+        category: Number(categoryRef.current.value),
+        downloads: 0,
+      },
+    ])
+    etarget.reset()
   }
   return (
     <>
@@ -45,6 +61,30 @@ function App() {
           </div>
         ))}
       </div>
+
+      <h2 className="h4">Dodaj zdjęcie</h2>
+      <form onSubmit={dodajZdjecie} className="row g-3">
+        <div className="col-md-6">
+          <label htmlFor="alt" className="form-label">Opis zdjęcia</label>
+          <input id="alt" ref={altRef} className="form-control" required />
+        </div>
+        <div className="col-md-6">
+          <label htmlFor="kategoria" className="form-label">Kategoria</label>
+          <select id="kategoria" ref={categoryRef} className="form-select" defaultValue="1">
+            <option value="1">Kwiaty</option>
+            <option value="2">Zwierzęta</option>
+            <option value="3">Samochody</option>
+          </select>
+        </div>
+        <div className="col-12">
+          <label htmlFor="filename" className="form-label">Adres URL zdjecia</label>
+          <input id="filename" ref={filenameRef} className="form-control" placeholder="//..." required />
+        </div>
+        <div className="col-12">
+          <button type="submit" className="btn btn-primary">Zapisz</button>
+        </div>
+      </form>
+
     </>
   )
 }
