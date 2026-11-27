@@ -5,6 +5,6 @@ import Galeria from './Galeria.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <App />
+    <Galeria />
   </StrictMode>,
 )
