@@ -28,7 +28,7 @@ function App() {
           <div className="form-check form-switch" key={kategoria}>
             <input className="form-check-input" type="checkbox" role="switch" id={`kategoria-${kategoria}`}
               checked={aktywneKategorie.includes(kategoria)}
-              onchange={() => przelaczKategorie(kategoria)}
+              onChange={() => przelaczKategorie(kategoria)}
             />
             <label className="form-check-label" htmlFor={`kategoria-${kategoria}`}>{nazwy_kat[kategoria]}</label>
           </div>
