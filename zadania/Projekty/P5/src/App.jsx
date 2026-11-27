@@ -14,6 +14,20 @@ function App() {
   function pobierz(id) {setZdjecia(zdjecia.map(z => (z.id === id ? { ...z, downloads: z.downloads + 1 } : z)))}
   return (
     <>
+    <div className="container mt-4">
+      <h1>Kategorie zdjęć</h1>
+      <div className="d-flex flex-wrap gap-3 mb-3">
+        {Kategorie.map(kategoria => (
+          <div className="form-check form-switch" key={kategoria}>
+            <input className="form-check-input" type="checkbox" role="switch" id={`kategoria-${kategoria}`}
+              checked={aktywneKategorie.includes(kategoria)}
+            />
+            <label className="form-check-label" htmlFor={`kategoria-${kategoria}`}>{nazwy_kat[kategoria]}</label>
+          </div>
+        ))}
+      </div>
+      </div>
+
       <div className="row g-3">
         {widoczne.map(zdjecie => (
           <div key={zdjecie.id} className="col-12 col-sm-6 col-md-4">
