@@ -1,4 +1,5 @@
 const WSZYSTKIE_KATEGORIE = ["Gory", "Morze", "Miasto"];
+const KLUCZ_LOCALSTORAGE = "galeria-filtr";
 
 const paskKategorii = document.querySelector("#kategorie");
 const panelFiltrow = document.querySelector("#panelFiltrow");
@@ -72,3 +73,22 @@ sortujBtn.addEventListener("click", () => {
   sortRosnaco = !sortRosnaco;
   sortujBtn.textContent = sortRosnaco ? "Sortuj A→Z" : "Sortuj Z→A";
 });
+
+function zapiszFiltr(zbior) {
+  localStorage.setItem(KLUCZ_LOCALSTORAGE, JSON.stringify([...zbior]));
+}
+
+function wczytajFiltr() {
+  const zapisane = localStorage.getItem(KLUCZ_LOCALSTORAGE);
+  if (!zapisane){ return new Set(WSZYSTKIE_KATEGORIE);}
+  try {
+    const tablica = JSON.parse(zapisane);
+    const poprawne = tablica.filter(k => WSZYSTKIE_KATEGORIE.includes(k));
+    return poprawne.length ? new Set(poprawne) : new Set(WSZYSTKIE_KATEGORIE);
+  } catch {return new Set(WSZYSTKIE_KATEGORIE);}
+}
+function ustawFiltr(nowyZbior) {
+  aktywneKategorie = nowyZbior;
+  zapiszFiltr(aktywneKategorie);
+  odswiez();
+}
