@@ -63,6 +63,74 @@ function Galeria() {
       </div>
 
     </main>
+    {/* Formularz dodawania zdjecia */}
+
+    <div class="modal fade" id="dodajZdjecie" tabindex="-1" aria-labelledby="dodajZdjecieLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="dodajZdjecieLabel">Dodaj zdjęcie</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Zamknij"></button>
+        </div>
+        <div class="modal-body">
+          <form id="formDodajZdjecie" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="tytul" class="form-label">Tytuł</label>
+                <input type="text" class="form-control" id="tytul" value=""/>
+
+                <div class="invalid-feedback">Podaj tytuł zdjęcia — minimum 3 znaki</div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="kategoria" class="form-label">Kategoria</label>
+                <select class="form-select" id="kategoria">
+                  <option value="" selected>Wybierz kategorie</option>
+                  <option value="Gory">Góry</option>
+                  <option value="Morze">Morze</option>
+                  <option value="Miasto">Miasto</option>
+                </select>
+
+                <div class="invalid-feedback">Wybierz kategorie zdjęcia</div>
+              </div>
+
+              <div class="col-12">
+                <label for="plik" class="form-label">Plik ze zdjęciem</label>
+                <input type="file" class="form-control" id="plik" accept="image/*"/>
+
+                <div class="form-text">JPG lub PNG, maksymalnie 5mb</div>
+              </div>
+
+              <div class="col-12">
+                <label for="opis" class="form-label">Opis</label>
+                <textarea class="form-control" id="opis" rows="3"></textarea>
+
+                <div class="form-text">Jedno/dwa zdania: gdzie i kiedy powstało zdjęcie</div>
+              </div>
+
+              <div class="col-12">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="zgoda"/>
+                  <label class="form-check-label" for="zgoda">Zgadzam się na publikację zdjęcia w galeri</label>
+
+                  <div class="invalid-feedback">Musisz wyrazić zgodę, żeby dodać zdjęcie</div>
+                </div>
+              </div>
+              <div class="col-12">
+                <div id="dodajZdjecieSukces" class="alert alert-success mb-0" hidden>Zdjęcie zostało dodane</div>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Anuluj</button>
+          <button type="submit" class="btn btn-primary" form="formDodajZdjecie">Zapisz</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
     {/* Stopka*/}
         <footer id="stopka" class="border-top mt-5 py-4">
             <div class="container text-center text-body-secondary">
